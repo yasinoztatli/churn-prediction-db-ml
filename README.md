@@ -73,7 +73,10 @@ python src/train.py
 # 5. Compare relational vs. JSON document structure
 python src/benchmark.py
 
-# 6. Open the web dashboard
+# 6. Show the results stored in the database (optional)
+bash sql/show_results.sh
+
+# 7. Open the web dashboard
 streamlit run app/streamlit_app.py
 ~~~
 
@@ -105,7 +108,9 @@ The data structure does not affect model accuracy, but the relational design was
 ├── docker-compose.yml       # PostgreSQL container
 ├── requirements.txt
 ├── telco_churn.csv          # raw dataset (imported once)
-├── sql/schema.sql           # table definitions and indexes
+├── sql/
+│   ├── schema.sql           # table definitions and indexes
+│   └── show_results.sh      # queries the stored model results
 ├── src/
 │   ├── db.py                # database connection
 │   ├── load_data.py         # CSV -> PostgreSQL
@@ -116,5 +121,5 @@ The data structure does not affect model accuracy, but the relational design was
 
 ## Links
 
-- Medium article: _coming soon_
-- Demo video: _coming soon_
+- Medium article: [Customer Churn Prediction: Integrating PostgreSQL with Machine Learning](https://medium.com/@yasinoztatli19/customer-churn-prediction-integrating-postgresql-with-machine-learning-2a4de8dd5aea)
+- Demo video: [YouTube](https://youtu.be/4KxuaZE6_xo)
